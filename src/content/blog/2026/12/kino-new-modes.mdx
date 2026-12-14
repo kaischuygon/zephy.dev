@@ -1,7 +1,7 @@
 ---
 title: Kino.wtf gets three new modes, real search, and a staging environment
-pubDate: 2026-12-13 00:00:00
-isDraft: true
+pubDate: 2026-12-14 00:00:00
+isDraft: false
 description: |
   Kino.wtf now has actor and movie challenges, a daily release-dates puzzle, a guess box that searches all of TMDb, and a staging environment so changes get tested before players see them.
 tags:
@@ -30,18 +30,30 @@ The guess box used to suggest from a list of possible answers, which quietly nar
 
 Suggestions show just a name and a picture. Years and "known for" credits were giving answers away, so those are gone, and links to TMDb only appear once a game is over.
 
-### 3. Progress at a glance
+Without years, remakes and namesakes look alike, so a guess counts when its name matches an answer: picking a remake that shares a title with the right movie still counts.
+
+### 3. Shares that fit the new modes
+Each mode's share stays short:
+
+```text
+🎭🎯 KINO Actor Challenge #1
+🟩🟩🟩🟩🟩🟥 5/6, 2 misses
+```
+
+Challenges show six squares, one for each answer to find, followed by how many misses it took. The first version drew a square for every guess, which could run to eleven. Release Dates shows a row for each try, one square per movie, and ends with something like `2/4 tries`.
+
+### 4. Progress at a glance
 The home page and the "More games" list now show where you stand on each mode's current game: solved, missed, or in progress. Signed-in players see games finished on other devices too.
 
-### 4. Accessibility pass
+### 5. Accessibility pass
 I went through the whole app with keyboard and screen-reader use in mind:
 - Every icon button and dialog has a name
 - Menus open on Enter or Space instead of trapping you on focus, and support arrow keys and Escape
 - Hint cards work from the keyboard
 - Guesses and reorders are announced to screen readers, and locked hints are no longer readable before they're revealed
-- Text and links meet WCAG AA contrast in light and dark themes
+- Faint text and links were darkened to meet WCAG AA contrast in light and dark themes
 
-### 5. A staging environment
+### 6. A staging environment
 Until now, changes went straight to players. kino.wtf now has a separate staging Supabase project with its own small, generated game catalog:
 - Feature branches merge into `dev`, which deploys to staging along with a Vercel preview
 - `dev` gets promoted to `main` for production
