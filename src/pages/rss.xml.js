@@ -2,7 +2,8 @@ import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 
 export async function GET(context) {
-    const blog = await getCollection("blog");
+    // Drafts have no page, so leaving them in the feed would link nowhere.
+    const blog = await getCollection("blog", (post) => !post.data.isDraft);
 
     return rss({
         // `<title>` field in output xml

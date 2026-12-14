@@ -1,0 +1,59 @@
+---
+title: Kino.wtf gets three new modes, real search, and a staging environment
+pubDate: 2026-12-13 00:00:00
+isDraft: true
+description: |
+  Kino.wtf now has actor and movie challenges, a daily release-dates puzzle, a guess box that searches all of TMDb, and a staging environment so changes get tested before players see them.
+tags:
+  - React
+  - Supabase
+  - TanStack Start
+  - Accessibility
+  - kino.wtf
+related:
+  - 2026/3/kino-v2-1-release
+---
+
+In the [last update](/blog/2026/3/kino-v2-1-release) I said the new foundation would make it easier to add modes without rewriting core features. This release puts that to the test: three new modes, a rebuilt guess box, and a proper staging environment.
+
+## What's new
+
+### 1. Three new game modes
+- **Actor Challenge** (weekly): you get an actor and name six movies they've been in.
+- **Movie Challenge** (weekly): you get a movie and name six actors from its cast.
+- **Release Dates** (daily): drag six movies into the order they came out, with four tries. Movies that are already in the right spot light up after each try.
+
+The challenges allow six misses, and they draw from more popular actors and movies than the classic modes, since you need to know someone's filmography well to name six of their films. They live right under their base mode: `/actors/challenge` and `/movies/challenge`.
+
+### 2. The guess box searches TMDb
+The guess box used to suggest from a list of possible answers, which quietly narrowed down what the answer could be. It now searches all of TMDb's movies or people (adult titles excluded) through a small Supabase Edge Function, so the TMDb key never reaches the browser.
+
+Suggestions show just a name and a picture. Years and "known for" credits were giving answers away, so those are gone, and links to TMDb only appear once a game is over.
+
+### 3. Progress at a glance
+The home page and the "More games" list now show where you stand on each mode's current game: solved, missed, or in progress. Signed-in players see games finished on other devices too.
+
+### 4. Accessibility pass
+I went through the whole app with keyboard and screen-reader use in mind:
+- Every icon button and dialog has a name
+- Menus open on Enter or Space instead of trapping you on focus, and support arrow keys and Escape
+- Hint cards work from the keyboard
+- Guesses and reorders are announced to screen readers, and locked hints are no longer readable before they're revealed
+- Text and links meet WCAG AA contrast in light and dark themes
+
+### 5. A staging environment
+Until now, changes went straight to players. kino.wtf now has a separate staging Supabase project with its own small, generated game catalog:
+- Feature branches merge into `dev`, which deploys to staging along with a Vercel preview
+- `dev` gets promoted to `main` for production
+- Database migrations and Edge Functions deploy automatically through GitHub Actions
+- A test replays every migration on an empty database, so a fresh environment can always be built from scratch
+
+## What stayed the same
+The classic modes still play the same way: six attempts, progressive hints, streaks, and sharing, with no sign-in required.
+
+## What's next
+- See how the challenge difficulty lands and tune the popularity cutoffs
+- More polish on mobile
+- Keep growing the catalogs for the new modes
+
+[Play 🍿Kino.wtf now](https://www.kino.wtf/) and bookmark to play daily.
