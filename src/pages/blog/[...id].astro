@@ -4,11 +4,12 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import Posts from "../../components/Posts.astro";
 import RelatedPosts from "../../components/RelatedPosts.astro";
 import { getPostTags, getTagSlug } from "../../utils/blogTags";
+import { isVisiblePost } from "../../utils/drafts";
 
 // 1. Generate a new path for every collection entry
 export async function getStaticPaths() {
     const posts = await getCollection("blog");
-    const publishedPosts = posts.filter((post) => !post.data.isDraft);
+    const publishedPosts = posts.filter(isVisiblePost);
 
     return publishedPosts.map((post) => ({
         params: { id: post.id },
@@ -41,6 +42,11 @@ const breadcrumbItems = [
     <h4 class="my-4 font-light">
         {post.data.pubDate?.toLocaleDateString()}
     </h4>
+    {
+        post.data.isDraft && (
+            <span class="badge badge-warning not-prose">Draft: not published</span>
+        )
+    }
     <h1 data-pagefind-meta="title">
         {post.data.title}
     </h1>

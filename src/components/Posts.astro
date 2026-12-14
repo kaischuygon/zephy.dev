@@ -1,4 +1,5 @@
 ---
+import { isVisiblePost } from "../utils/drafts";
 import { getCollection } from "astro:content";
 import Post from "./Post.astro";
 import PostsFilter from "./PostsFilter";
@@ -31,7 +32,7 @@ const {
 
 const posts = (await getCollection("blog"))
     .filter((post) => (ignore_ids ? !ignore_ids.includes(post.id) : post))
-    .filter((post) => !post.data.isDraft)
+    .filter(isVisiblePost)
     .filter((post) => !year || post.data.pubDate.getFullYear() === year)
     .filter(
         (post) => !month || post.data.pubDate.getMonth() + 1 === month,

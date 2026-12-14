@@ -1,13 +1,12 @@
 ---
+import { isVisiblePost } from "../../../utils/drafts";
 import { getCollection } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import Posts from "../../../components/Posts.astro";
 
 export async function getStaticPaths() {
-    const posts = (await getCollection("blog")).filter(
-        (post) => !post.data.isDraft,
-    );
+    const posts = (await getCollection("blog")).filter(isVisiblePost);
     const yearMonths = new Set(
         posts.map(
             (post) =>
